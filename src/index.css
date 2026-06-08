@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  
+  --color-primary-charcoal: #121212;
+  --color-accent-gold: #C59B27;
+  --color-accent-terracotta: #B3543B;
+  --color-bg-cream: #FDFBF7;
+  --color-text-dark: #1E1E1E;
+  --color-text-light: #F9F6F0;
+  --color-muted-gray: #575757; /* Adjusted to increase accessibility contrast ratio above 4.5:1 */
+  --color-card-dark: #1A1A1A;
+}
+
+/* Custom Lenis and scroll animations base styles */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-cream);
+  color: var(--color-text-dark);
+  overflow-x: hidden;
+}
+
+/* Luxury visual styling classes */
+.gold-gradient {
+  background: linear-gradient(135deg, #DFBA54 0%, #C59B27 50%, #9F7713 100%);
+}
+
+.charcoal-gradient {
+  background: linear-gradient(135deg, #2A2A2A 0%, #121212 100%);
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #DFBA54 0%, #C59B27 50%, #9F7713 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.glass-panel {
+  background: rgba(253, 251, 247, 0.75);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(197, 155, 39, 0.1);
+}
+
+.glass-panel-dark {
+  background: rgba(18, 18, 18, 0.8);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Custom scroll bar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FDFBF7;
+}
+::-webkit-scrollbar-thumb {
+  background: #C59B27;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9F7713;
+}
+
+/* Custom transitions and components */
+.transition-luxury {
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hover-lift {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hover-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(18, 18, 18, 0.06);
+}
+
+/* GSAP animated text mask styling */
+.text-mask {
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: bottom;
+}
+
+.text-mask-child {
+  display: inline-block;
+  transform: translateY(100%);
+}
+
+/* GPU Hardware Acceleration hints for 60 FPS GSAP scroll triggers */
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
+}
+
+.will-change-all {
+  will-change: transform, opacity;
+}
